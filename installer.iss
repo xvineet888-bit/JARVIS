@@ -1,12 +1,15 @@
 [Setup]
 AppId=JarvisCinema
-AppName=Jarvis Cinema
-AppVersion=4.1.0-rc2
+AppName=JARVIS
+AppVersion=4.1.0-rc3
 DefaultDirName={localappdata}\Programs\JarvisCinemaStandalone
-DefaultGroupName=Jarvis Cinema
+DefaultGroupName=JARVIS
+UsePreviousGroup=no
+AppPublisher=Vineet Yadav
+AppVerName=JARVIS 4.1.0-rc3
 PrivilegesRequired=lowest
 OutputDir=dist
-OutputBaseFilename=Jarvis-Cinema-Setup
+OutputBaseFilename=JARVIS-Setup
 SetupIconFile=jarvis.ico
 UninstallDisplayIcon={app}\JarvisCinema.exe
 WizardStyle=modern
@@ -16,7 +19,10 @@ SolidCompression=yes
 Source: "dist\JarvisCinema.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.txt"; DestDir: "{app}"
 Source: "SECURITY.md"; DestDir: "{app}"
+[InstallDelete]
+Type: files; Name: "{userprograms}\Jarvis Cinema\Jarvis Cinema.lnk"
+Type: dirifempty; Name: "{userprograms}\Jarvis Cinema"
 [Icons]
-Name: "{group}\Jarvis Cinema"; Filename: "{app}\JarvisCinema.exe"; WorkingDir: "{app}"
+Name: "{group}\JARVIS"; Filename: "{app}\JarvisCinema.exe"; WorkingDir: "{app}"
 [Run]
-Filename: "{app}\JarvisCinema.exe"; Description: "Open Jarvis"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\JarvisCinema.exe"; Description: "Open JARVIS"; Flags: postinstall nowait skipifsilent

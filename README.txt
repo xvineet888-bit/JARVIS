@@ -1,12 +1,12 @@
-JARVIS CINEMA
+JARVIS — AI-Powered Desktop Assistant
 Choose Start voice on Home and wait for the microphone to be ready. Say “Hey Jarvis, open VS Code” to launch one app. Coding opens the app picker. Use the sliders at the top right for voice settings and Test mic.
 
-Ctrl+1 opens Home, Ctrl+2 Chat, Ctrl+3 Workspace and Ctrl+4 System. Settings → Desktop → Legacy desktop opens the original desktop for controls mentioned in the 4.1 guide below. Ctrl+H returns Home. Close the old app before starting Cinema as both versions use the same saved workspace.
+Ctrl+1 opens Home, Ctrl+2 Chat, Ctrl+3 Workspace and Ctrl+4 System. Settings → Desktop → Legacy desktop opens the original desktop for controls mentioned in the 4.1 guide below. Ctrl+H returns Home. Close the old app before starting JARVIS as both versions use the same saved workspace.
 
 Read README.md for installation. Use Settings > Test mic to preview speech
 without running actions. See docs/COMMANDS.md for the voice reference.
 
-JARVIS 4.1 RC   /   WINDOWS 11
+JARVIS 4.1 RC3   /   WINDOWS 11
 ===========================
 Close previous Jarvis versions. Extract this entire ZIP to a new writable
 folder and double-click Start.bat. Keep the console open. Python 3.11+

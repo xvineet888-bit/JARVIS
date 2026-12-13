@@ -1,16 +1,16 @@
-# Jarvis Cinema 2 · Windows
+# JARVIS — AI-Powered Desktop Assistant
 
-[Windows releases](https://github.com/xvineet888-bit/Jarvis-Cinema/releases) · [Privacy](SECURITY.md) · [Voice commands](docs/COMMANDS.md)
+[Windows releases](https://github.com/xvineet888-bit/JARVIS/releases) · [Privacy](SECURITY.md) · [Voice commands](docs/COMMANDS.md)
 
-Download Jarvis-Cinema-Setup.exe from Releases when available. The Windows 11 x64 installer includes Python. For a source checkout follow the Quick start section below.
+Download JARVIS-Setup.exe from Releases when available. The Windows 11 x64 installer includes Python. For a source checkout follow the Quick start section below.
 
 ![Home preview](docs/screenshots/home.jpg)
 
 Choose Start voice on Home and wait for the microphone to be ready. Say “Hey Jarvis, open VS Code” to launch one app. Coding opens the app picker. Use the sliders at the top right for voice settings and Test mic.
 
-Ctrl+1 opens Home, Ctrl+2 Chat, Ctrl+3 Workspace and Ctrl+4 System. Settings → Desktop → Legacy desktop opens the original desktop for controls mentioned in the 4.1 guide below. Ctrl+H returns Home. Close the old app before starting Cinema as both versions use the same saved workspace.
+Ctrl+1 opens Home, Ctrl+2 Chat, Ctrl+3 Workspace and Ctrl+4 System. Settings → Desktop → Legacy desktop opens the original desktop for controls mentioned in the 4.1 guide below. Ctrl+H returns Home. Close the old app before starting JARVIS as both versions use the same saved workspace.
 
-## Desktop 4.1 guide
+## Windows desktop guide
 
 A voice-first Windows assistant built with Python, Tkinter and Vosk. Launch a project, set a reminder, or check your laptop's memory with a spoken command. Local commands work without an AI key after the first language download.
 
@@ -77,9 +77,9 @@ From PowerShell in the extracted folder, run
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
-**Build-EXE.bat** builds dist/JarvisCinema.exe. **Build-Installer.bat** also builds dist/Jarvis-Cinema-Setup.exe with [Inno Setup 6](https://jrsoftware.org/isinfo.php). These are local Windows builds. No compiled binaries ship with this source archive.
+**Build-EXE.bat** builds dist/JarvisCinema.exe. **Build-Installer.bat** also builds dist/JARVIS-Setup.exe with [Inno Setup 6](https://jrsoftware.org/isinfo.php). These are local Windows builds. No compiled binaries ship with this source archive.
 
-[Capture dashboard and settings screenshots](docs/screenshots/README.md) on a Windows desktop with sample data. Manual workflow runs build test artifacts only. Pushing the v4.1.0-rc2 tag runs Windows checks and publishes an unsigned GitHub prerelease on success. Review screenshots before sharing.
+[Capture dashboard and settings screenshots](docs/screenshots/README.md) on a Windows desktop with sample data. Manual workflow runs build test artifacts only. Pushing the v4.1.0-rc3 tag runs Windows checks and publishes an unsigned GitHub prerelease on success. Review screenshots before sharing.
 
 ## Credits
 

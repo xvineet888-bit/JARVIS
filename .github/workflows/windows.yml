@@ -2,7 +2,7 @@ name: Windows preview
 on:
   workflow_dispatch:
   push:
-    tags: ['v4.1.0-rc2']
+    tags: ['v4.1.0-rc3']
 permissions:
   contents: read
 jobs:
@@ -34,23 +34,23 @@ jobs:
         run: Build-Installer.bat ci
       - name: Verify installation and create checksum
         run: |
-          $setup = 'dist\Jarvis-Cinema-Setup.exe'
+          $setup = 'dist\JARVIS-Setup.exe'
           $folder = Join-Path $env:RUNNER_TEMP 'JarvisInstall'
           $proc = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$folder`"" -Wait -PassThru
           if ($proc.ExitCode -ne 0 -or !(Test-Path "$folder\JarvisCinema.exe")) { throw "Install failed" }
           $proc = Start-Process "$folder\JarvisCinema.exe" -ArgumentList '--verify-bundle' -PassThru
           if (!$proc.WaitForExit(90000) -or $proc.ExitCode -ne 0) { throw "App bundle failed" }
-          (Get-FileHash $setup).Hash.ToLower() + '  Jarvis-Cinema-Setup.exe' | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+          (Get-FileHash $setup).Hash.ToLower() + '  JARVIS-Setup.exe' | Set-Content dist/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: windows-preview
           if-no-files-found: error
           path: |
-            dist/Jarvis-Cinema-Setup.exe
+            dist/JARVIS-Setup.exe
             dist/SHA256SUMS.txt
   release:
     needs: desktop
-    if: github.event_name == 'push' && github.ref == 'refs/tags/v4.1.0-rc2'
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v4.1.0-rc3'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -64,4 +64,4 @@ jobs:
         run: |
           cd dist
           sha256sum -c SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Jarvis Cinema 2 for Windows" --notes "Unsigned Windows x64 preview. Close other Jarvis versions before installing. Live voice testing is pending. The first speech model download requires internet. Gemini is optional." Jarvis-Cinema-Setup.exe SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "JARVIS — AI-Powered Desktop Assistant (Windows preview)" --notes "Unsigned Windows x64 preview. Close other Jarvis versions before installing. Live voice testing is pending. The first speech model download requires internet. Gemini is optional." JARVIS-Setup.exe SHA256SUMS.txt

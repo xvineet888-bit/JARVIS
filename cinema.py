@@ -124,7 +124,7 @@ class Layout:
     def header(self,page,engine):
         u=self.u;m=self.margin;w=self.w;cy=self.head*.50
         self.icon(m+18*u,cy,'wave',self.accent)
-        self.text(m+48*u,cy-1*u,'Jarvis',34,self.fg,'bold')
+        self.text(m+48*u,cy-1*u,'JARVIS',30,self.fg,'bold')
         self.hit('homeLogo',(m,0,m+155*u,self.head))
         for i,(key,title) in enumerate([('home','Home'),('chat','Chat'),('tools','Workspace'),('system','System')]):
             cx=w*.49+(-170,-69,51,185)[i]*u

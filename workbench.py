@@ -90,7 +90,7 @@ class Workspace:
             n=sd.askstring(action,'Chat title')
             if not n:
                 return
-        if action=='Delete' and not mb.askyesno('Delete chat','Delete “'+self.data['active']+'” from Jarvis Cinema?',default='no'):
+        if action=='Delete' and not mb.askyesno('Delete chat','Delete “'+self.data['active']+'” from JARVIS?',default='no'):
             return
         try:
             self.history=self.store.chat(action,n)

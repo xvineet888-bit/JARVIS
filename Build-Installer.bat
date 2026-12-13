@@ -8,7 +8,7 @@ if not exist "%COMPILER%" set "COMPILER=%LOCALAPPDATA%\Programs\Inno Setup 6\ISC
 if not exist "%COMPILER%" set "COMPILER=ISCC.exe"
 "%COMPILER%" installer.iss
 if errorlevel 1 goto failed
-echo Created dist\Jarvis-Cinema-Setup.exe
+echo Created dist\JARVIS-Setup.exe
 if /i not "%~1"=="ci" pause
 exit /b 0
 :failed

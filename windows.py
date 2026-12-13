@@ -56,7 +56,7 @@ class Shell:
                     self.requests.put('show')
                 def exit_app(icon,item):
                     self.requests.put('quit')
-                self.tray=pystray.Icon('JarvisDesktop',Image.open(ICON),'Jarvis Cinema 2',
+                self.tray=pystray.Icon('JarvisDesktop',Image.open(ICON),'JARVIS',
                     pystray.Menu(pystray.MenuItem('Show Jarvis',restore,default=True),pystray.MenuItem('Exit',exit_app)))
                 def on_ready(icon):
                     icon.visible=True

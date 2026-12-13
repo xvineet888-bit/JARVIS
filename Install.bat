@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo Installs Jarvis Cinema 2 for this Windows user. Close any running Jarvis first.
+echo Installs JARVIS for this Windows user. Close any running Jarvis first.
 py -3 -c "import sys" 2>nul
 if errorlevel 1 goto fallback
 py -3 install.py

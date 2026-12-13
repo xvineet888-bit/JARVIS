@@ -20,12 +20,12 @@ def install():
     subprocess.run([str(interpreter),'-m','pip','install','-r','requirements.txt'],cwd=dest,check=True)
     subprocess.run([str(interpreter),'-c','import win32crypt, win32com.client, main, sounddevice, vosk, pystray'],cwd=dest,check=True)
     subprocess.run([str(interpreter),str(Path(__file__).resolve()),'--shortcut'],cwd=dest,check=True)
-    print('Installed. Open Jarvis Cinema from the Windows Start menu.')
+    print('Installed. Open JARVIS from the Windows Start menu.')
 
 def shortcut():
     import win32com.client
     dest=Path.cwd()
-    path=Path(os.environ['APPDATA'])/'Microsoft/Windows/Start Menu/Programs/Jarvis Cinema.lnk'
+    path=Path(os.environ['APPDATA'])/'Microsoft/Windows/Start Menu/Programs/JARVIS.lnk'
     path.parent.mkdir(exist_ok=True,parents=True)
     link=win32com.client.Dispatch('WScript.Shell').CreateShortcut(str(path))
     link.TargetPath=str(dest/'.venv/Scripts/pythonw.exe')

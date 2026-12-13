@@ -15,4 +15,4 @@ All real-device checks below remain pending until performed on Windows.
 
 ## Removing the app
 
-Disable sign-in launch and close Jarvis first. For the source installer, remove the Jarvis 4.1 shortcut in the Start menu and the dedicated %LOCALAPPDATA%\Programs\Jarvis41 folder. The standalone setup registers a Windows uninstaller. Both leave personal data and credentials in place. Forget key affects older versions too.
+Disable sign-in launch and close Jarvis first. For the source installer, remove the JARVIS shortcut in the Start menu and the dedicated %LOCALAPPDATA%\Programs\JarvisCinema folder. The standalone setup registers a Windows uninstaller. Both leave personal data and credentials in place. Forget key affects older versions too.

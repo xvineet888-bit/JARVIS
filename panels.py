@@ -16,7 +16,7 @@ def banner(title,width,index=None):
     pic=tile(scene(title) if index is None else index,width,106,19)
     im.paste(pic,(0,0),pic)
     d=ImageDraw.Draw(im)
-    d.text((23,25),'J A R V I S    /    C I N E M A',font=font('medium',12),fill=GOLD,anchor='lm')
+    d.text((23,25),'J A R V I S    /    D E S K T O P',font=font('medium',12),fill=GOLD,anchor='lm')
     f=font('book',29)
     while len(title)>1 and f.getlength(title)>width-45:
         title=title[:-2]+'…'

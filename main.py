@@ -102,7 +102,7 @@ BG, CARD, INK, CYAN, MUTED = "#08121f","#122338","#eef6ff","#55efda","#a2b7cf"
 class Desktop(workbench.Workspace,studio.Studio):
     def __init__(self, root):
         self.root = root
-        root.title("Jarvis   /   Cinema")
+        root.title("JARVIS — AI-Powered Desktop Assistant")
         root.geometry(f"{min(root.winfo_screenwidth()-40,1380)}x{min(root.winfo_screenheight()-90,860)}")
         root.minsize(940,580)
         root.configure(bg=BG)
@@ -486,7 +486,7 @@ class Desktop(workbench.Workspace,studio.Studio):
     def clear(self):
         if self.busy:
             return messagebox.showinfo("Jarvis","Wait for the current reply to finish.")
-        if messagebox.askyesno("Clear chat","Clear this conversation in Jarvis Cinema?"):
+        if messagebox.askyesno("Clear chat","Clear this conversation in JARVIS?"):
             self.history.clear()
             self.store.save()
             self.reset()
