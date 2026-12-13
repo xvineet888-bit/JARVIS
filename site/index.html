@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis Cinema — A voice assistant for Windows</title>
+<meta name="description" content="Launch apps, set reminders and start a focus timer with your voice. Jarvis Cinema runs on your Windows PC.">
+<link rel="icon" href="jarvis.ico"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#" class="brand"><svg viewBox="0 0 38 38" width="35" height="35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M3 17v4m5-9v14m5-18v22m6-27v32m6-24v16m5-15v14m5-9v4"/></svg>Jarvis</a><nav><a href="#tour">Explore</a><a href="#faq">FAQ</a><a href="https://github.com/xvineet888-bit/Jarvis-Cinema">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div><small>WINDOWS 11 &nbsp; / &nbsp; PREVIEW</small>
+<h1>Hey, <em>Jarvis.</em></h1>
+<p>Open your editor, set a reminder or start a focus session. Just say the word.</p>
+<a class="cta" id="download" href="https://github.com/xvineet888-bit/Jarvis-Cinema/releases">View Windows releases ↓</a>
+<a class="tour" href="#tour">Take a tour ↘</a>
+<aside id="status" aria-live="polite">64-bit Windows · Unsigned preview · Voice testing pending</aside></div></section>
+<section id="tour"><small>INSIDE JARVIS</small><h2>From a word to a <em>workspace.</em></h2>
+<div class="grid"><div id="choices">
+<button aria-pressed="true" data-img="home"><b>“Hey Jarvis, open VS Code.”</b><span>Launch one app or choose a combination from your Coding routine.</span></button>
+<button aria-pressed="false" data-img="workspace"><b>“Remind me in ten minutes to stretch.”</b><span>Keep reminders, tasks and personal notes together on your PC.</span></button>
+<button aria-pressed="false" data-img="system"><b>“How much RAM is free?”</b><span>Check system usage and see which apps use the most memory.</span></button>
+</div><figure><img src="home.jpg" alt="Jarvis Cinema home screen" id="screen" width="1376" height="830"><figcaption>Interface preview with sample data</figcaption></figure></div></section>
+<section id="faq"><small>BEFORE YOU START</small><h2>Good to <em>know.</em></h2>
+<details open><summary>How do I get started?</summary><p>Download the Windows setup file from Releases when available. Close older copies of Jarvis, run the installer and open Jarvis Cinema from Start. The installer includes Python. Voice mode needs a microphone and an initial language model download.</p></details>
+<details><summary>What works offline?</summary><p>After model setup, speech recognition and built-in commands such as opening apps run locally. Web searches, news, weather and Gemini need internet access. You can use the on-screen controls while voice testing is pending.</p></details>
+<details><summary>What stays on my PC?</summary><p>Jarvis saves your workspace under your Windows account. Optional Gemini features send prompts and relevant context to Google. Review files and screenshots before sharing. A Gemini key is optional and is never needed on this website.</p></details>
+<details><summary>Is this a finished release?</summary><p>This is an unsigned preview. Live microphone and wake phrase testing are still pending. Windows may show a publisher warning. Check the release source and SHA-256 checksum before installation.</p></details>
+</section></main><footer>Jarvis Cinema &nbsp; · &nbsp; Built by Vineet Yadav<a href="#">Back to top ↑</a></footer>
+<script src="app.js"></script></body></html>

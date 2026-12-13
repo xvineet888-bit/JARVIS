@@ -1,0 +1,67 @@
+name: Windows preview
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v4.1.0-rc2']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Prepare desktop environment
+        shell: cmd
+        run: Start.bat setup
+      - name: Run tests
+        run: .\.venv\Scripts\python.exe -m unittest -v
+      - name: Check window and panels without microphone
+        run: .\.venv\Scripts\python.exe check_windows.py
+      - name: Prepare Inno Setup
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+      - name: Package app
+        shell: cmd
+        run: Build-Installer.bat ci
+      - name: Verify installation and create checksum
+        run: |
+          $setup = 'dist\Jarvis-Cinema-Setup.exe'
+          $folder = Join-Path $env:RUNNER_TEMP 'JarvisInstall'
+          $proc = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$folder`"" -Wait -PassThru
+          if ($proc.ExitCode -ne 0 -or !(Test-Path "$folder\JarvisCinema.exe")) { throw "Install failed" }
+          $proc = Start-Process "$folder\JarvisCinema.exe" -ArgumentList '--verify-bundle' -PassThru
+          if (!$proc.WaitForExit(90000) -or $proc.ExitCode -ne 0) { throw "App bundle failed" }
+          (Get-FileHash $setup).Hash.ToLower() + '  Jarvis-Cinema-Setup.exe' | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-preview
+          if-no-files-found: error
+          path: |
+            dist/Jarvis-Cinema-Setup.exe
+            dist/SHA256SUMS.txt
+  release:
+    needs: desktop
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v4.1.0-rc2'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-preview
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Jarvis Cinema 2 for Windows" --notes "Unsigned Windows x64 preview. Close other Jarvis versions before installing. Live voice testing is pending. The first speech model download requires internet. Gemini is optional." Jarvis-Cinema-Setup.exe SHA256SUMS.txt

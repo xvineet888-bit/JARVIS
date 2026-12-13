@@ -1,0 +1,6 @@
+psutil>=6,<9
+Pillow>=10,<14
+pywin32>=306; sys_platform == "win32"
+pystray>=0.19,<1
+vosk==0.3.45; sys_platform == "win32"
+sounddevice>=0.4.6,<1; sys_platform == "win32"
